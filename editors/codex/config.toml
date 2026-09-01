@@ -1,0 +1,5 @@
+# Add to ~/.codex/config.toml
+[mcp_servers.docai]
+command = "npx"
+args = ["-y", "github:ProvidusAI/docai-plugins"]
+env = { DOCAI_API_KEY = "your-key-here" }

@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "docai": {
+      "command": "node",
+      "args": ["${CLAUDE_PLUGIN_ROOT}/server/index.js"],
+      "commandWindows": "node \"$env:CLAUDE_PLUGIN_ROOT\\server\\index.js\"",
+      "env": { "DOCAI_API_KEY": "${DOCAI_API_KEY}" }
+    }
+  }
+}

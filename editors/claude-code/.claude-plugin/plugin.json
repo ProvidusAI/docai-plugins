@@ -1,0 +1,7 @@
+{
+  "name": "docai",
+  "version": "0.1.0",
+  "description": "Parse, search and extract documents from your DocAI knowledge bases.",
+  "author": { "name": "Providus", "url": "https://providus.ai" },
+  "homepage": "https://providus.ai"
+}
