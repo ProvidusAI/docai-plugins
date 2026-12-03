@@ -34,7 +34,7 @@ is identical.
 
 ## Tools
 
-23 tools, all over the public `/v1` API. `docai_kb_index` is the entry point:
+25 tools, all over the public `/v1` API. `docai_kb_index` is the entry point:
 it returns a whole knowledge base with parse status and artifact links in one
 call. `docai_search` is full-text search over parsed evidence and calls no
 model, so it costs nothing.
