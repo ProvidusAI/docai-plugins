@@ -29368,7 +29368,7 @@ var ARTIFACT_KEYS = [
   "imgs"
 ];
 var READ_ONLY = { readOnlyHint: true, openWorldHint: false };
-var parseLanguage = exports_external.enum(["english", "arabic"]).optional().describe("Language of the document. Default english. Use arabic for Arabic documents; an organization without Arabic parsing gets parse_language_unavailable.");
+var parseLanguage = exports_external.enum(["english", "arabic"]).optional().describe("Language of the document. Default english. Use arabic for Arabic documents, which cost more credits per page; an organization without Arabic parsing gets parse_language_unavailable.");
 var parseOptions = (language) => language ? { options: { language } } : {};
 function buildTools(client) {
   return [
