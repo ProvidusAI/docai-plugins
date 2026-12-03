@@ -8,6 +8,12 @@ upload, parse, extract, classify, split, and search.
 **Claude Code** — one command, no key in a config file:
 
 ```
+/plugin install docai --marketplace ProvidusAI/docai-plugins
+```
+
+On Claude Code older than 2.1.275, use two steps:
+
+```
 /plugin marketplace add ProvidusAI/docai-plugins
 /plugin install docai
 ```
@@ -40,10 +46,12 @@ call a tool it cannot see.
 
 ## Security
 
-**A DocAI API key is organization-root and bypasses RBAC.** Anyone holding it
-can read and write every knowledge base in the organization, and there is no
-read-only or per-knowledge-base key today. Scoped keys and a browser login flow
-are Phase 2.
+**Use a scoped API key.** A scoped key can do only what its roles and
+knowledge-base grants allow, so the agent sees only the knowledge bases you
+grant it. A root key (`full_access`, or any key created before scoping
+existed) bypasses RBAC and can read and write every knowledge base in the
+organization. API reference: https://docs.providus.ai/docs
 
 The key is never written to a log or an error message. Errors carry status,
 endpoint, and the API's stable error code.
+
