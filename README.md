@@ -47,12 +47,3 @@ are Phase 2.
 
 The key is never written to a log or an error message. Errors carry status,
 endpoint, and the API's stable error code.
-
-## Distribution
-
-Not published to npm. `bun run build` produces `dist/index.js`, a single node
-bundle, which is copied into the public `ProvidusAI/docai-plugins` repo along
-with `editors/`. The bundle targets **node**, not bun: customers running Claude
-Code already have node, and requiring bun would be a new install for them.
-
-Design: `docs/superpowers/specs/2026-08-19-docai-mcp-server-design.md`

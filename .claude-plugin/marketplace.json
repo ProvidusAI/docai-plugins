@@ -1,0 +1,23 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "docai-plugins",
+  "description": "The DocAI MCP server for Claude Code — parse, search, split and extract documents.",
+  "owner": {
+    "name": "Providus",
+    "email": "support@providus.ai"
+  },
+  "plugins": [
+    {
+      "name": "docai",
+      "description": "Parse, search and extract documents from your DocAI knowledge bases.",
+      "version": "0.1.0",
+      "source": "./plugins/docai",
+      "author": {
+        "name": "Providus",
+        "url": "https://providus.ai"
+      },
+      "homepage": "https://providus.ai",
+      "category": "productivity"
+    }
+  ]
+}
