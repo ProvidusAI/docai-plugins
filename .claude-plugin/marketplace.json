@@ -10,7 +10,7 @@
     {
       "name": "docai",
       "description": "Parse, search and extract documents from your DocAI knowledge bases.",
-      "version": "0.1.1",
+      "version": "0.1.2",
       "source": "./plugins/docai",
       "author": {
         "name": "Providus",

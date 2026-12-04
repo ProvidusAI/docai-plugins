@@ -29369,7 +29369,8 @@ var ARTIFACT_KEYS = [
 ];
 var READ_ONLY = { readOnlyHint: true, openWorldHint: false };
 var parseLanguage = exports_external.enum(["english", "arabic"]).optional().describe("Language of the document. Default english. Use arabic for Arabic documents, which cost more credits per page; an organization without Arabic parsing gets parse_language_unavailable.");
-var parseOptions = (language) => language ? { options: { language } } : {};
+var parseEngine = exports_external.enum(["di-nano", "di-mini"]).optional().describe("Parse engine. Default di-nano, 1 credit a page. di-mini is 4 credits a page, for English PDFs and images only, and may take a few minutes to start; an organization without it gets an error. Do not combine di-mini with language arabic.");
+var parseOptions = (language, engine) => language || engine ? { options: { ...language && { language }, ...engine && { engine } } } : {};
 function buildTools(client) {
   return [
     {
@@ -29434,15 +29435,22 @@ function buildTools(client) {
       name: "docai_parse_file",
       title: "Parse a file",
       description: "Queue a parse for one file. Returns a job; poll it with docai_job_status. Parsing costs credits per page.",
-      inputSchema: { file_id: exports_external.string(), language: parseLanguage },
-      handler: async ({ file_id, language }) => ok(await client.post(`/v1/files/${file_id}/parse`, parseOptions(language)))
+      inputSchema: { file_id: exports_external.string(), language: parseLanguage, engine: parseEngine },
+      handler: async ({ file_id, language, engine }) => ok(await client.post(`/v1/files/${file_id}/parse`, parseOptions(language, engine)))
     },
     {
       name: "docai_parse_bulk",
       title: "Parse several files",
       description: "Queue parses for many files at once. This spends credits for every page of every file — call docai_credits first, tell the user the cost, and let them decide when the set is large.",
-      inputSchema: { file_ids: exports_external.array(exports_external.string()).min(1), language: parseLanguage },
-      handler: async ({ file_ids, language }) => ok(await client.post("/v1/files/parse/bulk", { file_ids, ...parseOptions(language) }))
+      inputSchema: {
+        file_ids: exports_external.array(exports_external.string()).min(1),
+        language: parseLanguage,
+        engine: parseEngine
+      },
+      handler: async ({ file_ids, language, engine }) => ok(await client.post("/v1/files/parse/bulk", {
+        file_ids,
+        ...parseOptions(language, engine)
+      }))
     },
     {
       name: "docai_extract",
